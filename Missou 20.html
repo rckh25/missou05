@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 20th Birthday Missou ⭐</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  overflow-x:hidden; 
+  overflow-y:auto;   
+  background:linear-gradient(to bottom,#0f0c29,#302b63,#24243e);
+  color:white;
+  text-align:center;
+  min-height:100vh;
+}
+
+/* Twinkling Glowing Stars */
+.star{
+  position:fixed;
+  width:2px;
+  height:2px;
+  background:white;
+  box-shadow: 0 0 5px white; 
+  animation:twinkle 2s infinite alternate;
+  z-index: -2;
+  border-radius: 50%;
+}
+
+@keyframes twinkle{
+  from{opacity:0.2;}
+  to{opacity:1; transform: scale(1.5);}
+}
+
+/* --- Improved Bat Physics --- */
+.bat {
+  position: fixed;
+  z-index: -1;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.bat-inner {
+  display: inline-block;
+}
+
+/* Smooth horizontal gliding */
+@keyframes flyRightX {
+  0% { left: -10vw; }
+  100% { left: 110vw; }
+}
+
+@keyframes flyLeftX {
+  0% { left: 110vw; transform: scaleX(-1); }
+  100% { left: -10vw; transform: scaleX(-1); }
+}
+
+/* Natural bobbing up and down */
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(5deg); }
+  50% { transform: translateY(-40px) rotate(-5deg); }
+}
+
+/* Countdown Styling */
+#countdownText {
+  font-size: 8rem;
+  font-weight: 800;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+  display: none;
+}
+
+/* Main Content Styling */
+.container{
+  padding:50px 20px;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+h1{
+  font-size:4rem;
+  margin-bottom:30px;
+  text-shadow: 0 0 20px gold;
+  display: none;
+  animation: fadeInDown 1.5s ease forwards;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+button{
+  padding:15px 40px;
+  font-size: 1.5rem;
+  margin:20px;
+  border:none;
+  border-radius:40px;
+  background:gold;
+  color:black;
+  font-weight:800;
+  cursor:pointer;
+  transition:0.3s;
+  display: none;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  animation: scaleIn 1s ease forwards;
+  animation-delay: 1s;
+  opacity: 0;
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+button:hover{
+  transform:scale(1.1);
+  background:white;
+  box-shadow: 0 0 30px white;
+}
+
+/* Skip Button Specific Styling */
+#skipBtn {
+  padding: 8px 20px;
+  font-size: 1rem;
+  margin-top: 30px;
+  background: transparent;
+  color: gold;
+  border: 1px solid gold;
+  box-shadow: none;
+  animation: none;
+  opacity: 1;
+}
+
+#skipBtn:hover {
+  background: gold;
+  color: black;
+  box-shadow: 0 0 15px gold;
+}
+
+.card{
+  max-width:750px;
+  margin:20px auto;
+  padding:40px;
+  background:rgba(255,255,255,0.1);
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display:none;
+  animation:fadeIn 1s ease forwards;
+  text-align: left;
+  line-height: 1.5; 
+  font-size: 1.1rem;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* Blinking cursor */
+#cursor{
+  display:inline-block;
+  font-weight:bold;
+  animation:blink 1s infinite;
+  color:gold;
+  margin-left:2px;
+}
+
+@keyframes blink{
+  0%,50%,100%{opacity:1;}
+  25%,75%{opacity:0;}
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+  z-index: 1;
+}
+
+footer{
+  position: relative;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  width: 100%;
+  font-size:0.9rem;
+  opacity:0.7;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworksCanvas"></canvas>
+
+<div id="countdownText">3</div>
+
+<div class="container">
+  <h1 id="happyTitle">Happy 20th Birthday Missou! ⭐✨</h1>
+  
+  <button id="openBtn" onclick="openLetter()">📬 Open</button>
+
+  <div class="card" id="messageCard">
+    <h3 style="color: gold; margin-bottom: 15px; text-align: center; font-size: 1.8rem;">Your Birthday Letter 💌</h3>
+    <p id="typedMessage" style="display: inline;"></p>
+    <span id="cursor">|</span>
+    <br>
+    <button id="skipBtn" onclick="skipTyping()">⏭️ Skip Typing</button>
+  </div>
+</div>
+
+<footer id="footerText">
+  Made with ⭐ just for Missou
+</footer>
+
+<audio id="typeSound">
+  <source src="https://www.soundjay.com/typing/keyboard-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* --- Background Generators --- */
+
+// 1. Twinkling stars generator
+for(let i=0;i<150;i++){
+  let star=document.createElement("div");
+  star.className="star";
+  star.style.top=Math.random()*100+"vh";
+  star.style.left=Math.random()*100+"vw";
+  star.style.animationDuration=(1+Math.random()*3)+"s";
+  document.body.appendChild(star);
+}
+
+// 2. Improved Flying Bats Generator
+for(let i=0; i<12; i++){
+  let batContainer = document.createElement("div");
+  batContainer.className = "bat";
+  
+  let batInner = document.createElement("div");
+  batInner.className = "bat-inner";
+  batInner.innerHTML = "🦇";
+  batContainer.appendChild(batInner);
+
+  batContainer.style.top = (Math.random() * 85) + "vh"; 
+  
+  let isLeftToRight = Math.random() > 0.5;
+  let durationX = 20 + Math.random() * 25; 
+  
+  let delayX = -(Math.random() * durationX); 
+  
+  if(isLeftToRight) {
+    batContainer.style.animation = `flyRightX ${durationX}s linear ${delayX}s infinite`;
+  } else {
+    batContainer.style.animation = `flyLeftX ${durationX}s linear ${delayX}s infinite`;
+  }
+  
+  let durationY = 2 + Math.random() * 3; 
+  let delayY = -(Math.random() * durationY);
+  batInner.style.animation = `bob ${durationY}s ease-in-out ${delayY}s infinite`;
+  
+  let scale = 1.2 + Math.random() * 1.5; 
+  batContainer.style.fontSize = scale + "rem";
+  
+  document.body.appendChild(batContainer);
+}
+
+
+/* --- Core Elements --- */
+const countdownText = document.getElementById("countdownText");
+const happyTitle = document.getElementById("happyTitle");
+const openBtn = document.getElementById("openBtn");
+const messageCard = document.getElementById("messageCard");
+const footerText = document.getElementById("footerText");
+
+/* --- The Sequence --- */
+window.onload = () => {
+  setTimeout(startCountdown, 500);
+};
+
+function startCountdown() {
+  countdownText.style.display = "block";
+  let count = 3;
+  
+  let countdownInterval = setInterval(() => {
+    count--;
+    if(count > 0) {
+      countdownText.innerText = count;
+      countdownText.style.transform = "translate(-50%, -50%) scale(1.2)";
+      setTimeout(() => countdownText.style.transform = "translate(-50%, -50%) scale(1)", 200);
+    } else {
+      clearInterval(countdownInterval);
+      countdownText.style.display = "none";
+      launchFireworks();
+      showCelebration();
+    }
+  }, 1000);
+}
+
+function showCelebration() {
+  happyTitle.style.display = "block";
+  openBtn.style.display = "block";
+  footerText.style.display = "block";
+}
+
+/* --- Letter & Typing Logic --- */
+const letterText = `Hilo hilo, Missou before anything haaaaaaaaaaaapyyyy biiiiiirthdaaaay <br>you areee 20 we can talk in big ppl stuff now hehehe.<br><br>Level 20 unlocked! Mission Passed. + Respect <br><br>Some birthdays are just dates on a calendar, but some feel a little more special. Today is one of those days, because it celebrates someone who, in her own quiet way, makes the world a brighter place just by being part of it, you shining diamond.<br><br>Twenty years ago, the world gained a person who would grow into someone kind, intelligent, funny, and tfnooooosa strong.<br>And I'm glad that I met you.<br><br>Turning twenty is like standing at the door of a brand new chapter<br>new journey, A new chapter in life <br>I know it might seem scary growing, new things, responsibilities and all and im gonna be honest its not gonna be all roses and butterflies because its life that got ups and downs you will laugh but also cry but thats the beauty of it but i also know that you will overcome any hardship that comes because you are genuinely a strong person and im here always to help you <br><br>This year was filled with a lot of things good and bad and i know it might have been hard on you buut you passed it and you are stronger now and trust me beautiful moments are coming for you. You better be ready to be happy because you deserve them. <br><br>And missou never never never stop asking me for help when you need it im always here for you a bigger world opens in front of you full of dreams, opportunities, challenges, and beautiful surprises. <br>AND if there’s one thing I’m sure about, it’s this: whatever path you choose, you’re going to do amazing things with it.<br>Not because life is always easy, but because people like you carry something important inside them — a spark that helps them move forward, learn, grow, and make the world around them better. The kind of person who doesn’t just exist, but actually leaves a mark.<br><br>Missou missou missou a girl that smart strong gorgeous intelligent sweet radiant a girl that own spring because wherever she goes she makes flowers grow <br><br>What I admire most about you is how naturally you seem to be yourself. You don’t have to try to be interesting, kind, or memorable — it just happens. Your personality carries a balance that’s rare: you can be calm but lively, sweet but strong, thoughtful but funny. It’s a combination that makes people respect you and enjoy being around you at the same time. <br>And i like how you are weird in your own way i really like it <br>And honestly, that’s something really special.<br><br>I hope this new year of your life gives you moments that make you smile randomly during the day. I hope it gives you adventures you didnt expect,memories that you’ll look back on years later with the same happiness.<br>I hope you achieve the things you dream about, even the ones you haven’t told anyone yet. And I hope you always remember how valuable and unique you are, even on days when life feels uncertain. I hope this year is filled with massive gym PRs (even with those little T-Rex arms hehehe <br><br>You will achieve anything you want you will become a great doctor the best coach and own a gym of your own a black raaaam and mercedes hehehe <br>You will visit a lot of places you will try new thing <br>And I hope life gives you the kind of happiness that stays, not just the kind that visits for a moment.<br>Because someone like you deserves a life full of beautiful moments.<br><br>Idk till when we gonna keep talking i wish that we will be together for life but its life who knows <br>But i want you to know im always her for you and im always watching and rooting for you missou even from afar keeeeeeeeeeeeeep it up tafnossaaaa Keep crushing it and never forget how amazing you are.<br><br>Anw today missou is your day, take a moment for yourself dooo what youuuu want take a resst haaaaave fffunnnn. celebrate yourself. Celebrate the person you are and the incredible person you’re still becoming. The world is a better place with you in it, even if you don’t always realize it. <br>Have great day <br>Happy 20th birthday, Missou.🎉✨💜<br>Waaaaaaaaaaaaaaa3 missou wlat 20 39ouuuba l 101 ki3ad ana 100 <br><br>Yours rckh .`;
+
+let typeIndex = 0;
+let typingTimeout;
+
+function openLetter(){
+  openBtn.style.display = "none"; 
+  messageCard.style.display = "block";
+  document.getElementById("skipBtn").style.display = "inline-block"; // Show skip button
+
+  const typedMessage = document.getElementById("typedMessage");
+  typedMessage.innerHTML = "";
+  typeIndex = 0;
+  
+  typeNextChar();
+}
+
+function typeNextChar(){
+  const typedMessage = document.getElementById("typedMessage");
+  const typeSound = document.getElementById("typeSound");
+
+  if(typeIndex < letterText.length){
+    if (letterText.charAt(typeIndex) === '<') {
+      let tag = "";
+      while (letterText.charAt(typeIndex) !== '>' && typeIndex < letterText.length) {
+        tag += letterText.charAt(typeIndex);
+        typeIndex++;
+      }
+      tag += '>';
+      typedMessage.innerHTML += tag;
+    } else {
+      typedMessage.innerHTML += letterText.charAt(typeIndex);
+      
+      if(letterText.charAt(typeIndex) !== " " && typeIndex % 3 === 0){
+        typeSound.currentTime = 0;
+        typeSound.volume = 0.2;
+        typeSound.play().catch(e => {}); 
+      }
+    }
+    
+    typeIndex++;
+    window.scrollTo(0, document.body.scrollHeight);
+    
+    // Typing speed is set to 70ms here
+    typingTimeout = setTimeout(typeNextChar, 70); 
+  } else {
+    finishTyping();
+  }
+}
+
+// Function to skip the typing animation
+function skipTyping() {
+  clearTimeout(typingTimeout); // Stop the timer
+  document.getElementById("typedMessage").innerHTML = letterText; // Show all text instantly
+  finishTyping();
+}
+
+function finishTyping() {
+  document.getElementById("cursor").style.animation = "blink 1s infinite";
+  document.getElementById("skipBtn").style.display = "none"; // Hide the skip button when done
+  window.scrollTo(0, document.body.scrollHeight);
+}
+
+/* --- Fireworks Animation Logic --- */
+const canvas = document.getElementById("fireworksCanvas");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createFirework(x, y) {
+  let particleCount = 80;
+  let color = `hsl(${Math.random() * 360}, 100%, 60%)`;
+  
+  for(let i = 0; i < particleCount; i++) {
+    particles.push({
+      x: x,
+      y: y,
+      vx: (Math.random() - 0.5) * 15,
+      vy: (Math.random() - 0.5) * 15,
+      alpha: 1,
+      color: color,
+      decay: Math.random() * 0.015 + 0.005
+    });
+  }
+}
+
+function animateFireworks() {
+  requestAnimationFrame(animateFireworks);
+  
+  ctx.fillStyle = "rgba(15, 12, 41, 0.2)"; 
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  for(let i = 0; i < particles.length; i++) {
+    let p = particles[i];
+    p.vx *= 0.98; 
+    p.vy *= 0.98; 
+    p.vy += 0.05; 
+    p.x += p.vx;
+    p.y += p.vy;
+    p.alpha -= p.decay;
+    
+    ctx.globalAlpha = Math.max(0, p.alpha);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  
+  particles = particles.filter(p => p.alpha > 0);
+  ctx.globalAlpha = 1; 
+}
+
+function launchFireworks() {
+  animateFireworks();
+  
+  createFirework(window.innerWidth / 2, window.innerHeight / 2);
+  
+  setInterval(() => {
+    let x = Math.random() * window.innerWidth;
+    let y = Math.random() * (window.innerHeight * 0.6); 
+    createFirework(x, y);
+  }, 800);
+}
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+</script>
+</body>
+</html>
